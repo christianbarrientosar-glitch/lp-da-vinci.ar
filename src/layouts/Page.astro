@@ -1,0 +1,102 @@
+---
+import "../styles/tokens.css";
+import "../styles/site.css";
+import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2?url";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import { site } from "../content/site";
+const { privacy = false } = Astro.props;
+const domain = Astro.site;
+const canonical = domain ? new URL(Astro.url.pathname, domain).href : undefined;
+const title = privacy
+  ? "Política de privacidad · Da Vinci"
+  : "Da Vinci · Consultora";
+const description =
+  "Da Vinci es una consultora de datos, estrategia y tecnología. Escuchamos lo que se dice en público para orientar decisiones. Agendá una reunión.";
+const ogTitle = privacy ? title : "Da Vinci · " + site.sections[0].title;
+const image = domain ? new URL("/og.png", domain).href : "/og.png";
+const structured = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.brand,
+  description,
+  areaServed: { "@type": "Country", name: "Argentina" },
+  knowsAbout: [
+    "Consultoría estratégica",
+    "Desarrollo de software a medida",
+    "Inteligencia territorial",
+    "Monitoreo de medios y redes",
+    "Estrategia de comunicación",
+    "Encuestas digitales",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios",
+    itemListElement: [
+      "Galileo · inteligencia política territorial",
+      ...site.services.map((s) => s.title),
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  },
+  ...(domain && {
+    url: domain.href,
+    "@id": new URL("/#davinci", domain).href,
+    image,
+  }),
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F3F4F9" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {import.meta.env.PUBLIC_INDEXABLE !== "true" && (
+      <meta name="robots" content="noindex" />
+    )}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta
+      property="og:image:alt"
+      content={"Da Vinci, consultora. " + site.sections[0].title}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href={fraunces}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    {!privacy && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structured).replace(/</g, "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <a href="#contenido" class="skip">
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

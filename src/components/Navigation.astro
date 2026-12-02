@@ -1,0 +1,82 @@
+---
+import { site } from "../content/site";
+import Logo from "./Logo.astro";
+import Cta from "./Cta.astro";
+---
+
+<aside class="rail">
+  <a class="monogram" href="#inicio" aria-label="Da Vinci, inicio">
+    <img src="/marca/monograma.png" width="27" height="32" alt="" />
+  </a>
+  <div class="rail-index" aria-hidden="true">
+    I
+  </div>
+  <nav aria-label="Secciones">
+    <ol>
+      {site.sections.map((s, i) => (
+        <li>
+          <a
+            href={"#" + s.id}
+            aria-label={"Ir a " + s.roman + ", " + s.name}
+            aria-current={i === 0 ? "location" : undefined}
+          >
+            <i></i>
+            <span>
+              {s.roman} · {s.name}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="rail-track"></div>
+  </nav>
+  <span class="rail-name">INICIO</span>
+</aside>
+<header class="navbar">
+  <div class="nav-inner">
+    <Logo />
+    <nav aria-label="Principal" class="nav-links">
+      {site.nav.map(([id, label]) => (
+        <a href={"#" + id}>{label}</a>
+      ))}
+    </nav>
+    <Cta location="navbar" compact />
+    <noscript>
+      <a class="no-js-menu" href="#secciones-pie">
+        Secciones
+      </a>
+      <style>
+        .menu-toggle {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <button
+      class="menu-toggle"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="reading-progress"></div>
+</header>
+<dialog id="mobile-menu" aria-label="Menú principal">
+  <div class="menu-head">
+    <Logo suffix={false} />
+    <button aria-label="Cerrar menú" class="close-menu">
+      ×
+    </button>
+  </div>
+  <nav aria-label="Navegación móvil">
+    {site.nav.map(([id, label]) => (
+      <a href={"#" + id}>
+        <small>{site.sections.find((s) => s.id === id)?.roman}</small>
+        {label}
+      </a>
+    ))}
+    <Cta location="menu_mobile" />
+  </nav>
+</dialog>

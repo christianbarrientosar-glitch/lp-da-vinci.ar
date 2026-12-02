@@ -1,0 +1,16 @@
+---
+import { site } from "../content/site";
+const { index } = Astro.props as { index: number };
+const s = site.sections[index];
+---
+
+<div class="section-heading">
+  <div class="eyebrow">
+    <span class="inline-roman">{s.roman}</span>
+    {s.eyebrow}
+  </div>
+  <h2 id={s.id + "-title"} tabindex="-1">
+    {s.title}
+  </h2>
+  <p class="lead">{s.description}</p>
+</div>

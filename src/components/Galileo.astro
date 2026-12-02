@@ -1,0 +1,80 @@
+---
+import { site } from "../content/site";
+import Heading from "./Heading.astro";
+import Closing from "./Closing.astro";
+const g = site.galileo;
+---
+
+<section id="galileo" class="section white" aria-labelledby="galileo-title">
+  <div class="wrap">
+    <Heading index={2} />
+    <figure class="plate flow dotted">
+      <figcaption class="sr">
+        Esquema: ocho tipos de fuentes públicas alimentan el núcleo de Galileo,
+        que produce alertas tempranas, lectura por zona, balance mensual y mapa
+        de temas.
+      </figcaption>
+      <button type="button" class="pause label" aria-pressed="false" hidden>
+        Pausar animación
+      </button>
+      <svg class="flow-wires" aria-hidden="true" preserveAspectRatio="none">
+        <g class="routes"></g>
+        <g class="packets"></g>
+      </svg>
+      <noscript>
+        <svg
+          class="flow-fallback"
+          viewBox="0 0 1000 470"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {g.sources.map((_, i) => (
+            <path
+              d={"M220 " + (62 + 43 * i) + "Q373 " + (62 + 43 * i) + " 466 231"}
+            />
+          ))}
+          {g.products.map((_, i) => (
+            <path
+              d={"M466 231Q550 " + (70 + 102 * i) + " 740 " + (70 + 102 * i)}
+            />
+          ))}
+        </svg>
+      </noscript>
+      <div class="source-list">
+        <p class="label">Toda la internet pública</p>
+        <ul>
+          {g.sources.map((s, i) => (
+            <li>
+              <button data-source={i} aria-pressed="false">
+                <i></i>
+                {s}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="core">
+        <b>Galileo</b>
+        <i class="core-orbit" aria-hidden="true"></i>
+        <small class="label">núcleo de análisis</small>
+      </div>
+      <div class="products">
+        <p class="label">Productos</p>
+        <ul>
+          {g.products.map(([name, body], i) => (
+            <li class="glass" data-product={i}>
+              <h3>{name}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="flow-key label">
+        {g.legend.map((l) => (
+          <span>{l}</span>
+        ))}
+      </div>
+    </figure>
+    <Closing summary={g.summary} cta={g.cta} location="galileo" />
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import Page from "../layouts/Page.astro";
+import Logo from "../components/Logo.astro";
+import { Content } from "../content/privacidad.md";
+---
+
+<Page privacy>
+  <div class="privacy">
+    <Logo home="/" />
+    <main id="contenido" tabindex="-1">
+      <span class="eyebrow">Modelo para revisión</span>
+      <h1>Política de privacidad</h1>
+      <article class="privacy-copy">
+        <Content />
+      </article>
+      <a class="text-link" href="/#formulario">
+        Volver al formulario
+      </a>
+    </main>
+  </div>
+</Page>

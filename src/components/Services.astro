@@ -1,0 +1,27 @@
+---
+import { site } from "../content/site";
+import Heading from "./Heading.astro";
+import ServiceGraphic from "./ServiceGraphic.astro";
+---
+
+<section id="servicios" class="section" aria-labelledby="servicios-title">
+  <div class="wrap">
+    <Heading index={3} />
+    <div class="service-grid">
+      {site.services.map((s, i) => (
+        <article class="service plate" data-service={i}>
+          <ServiceGraphic index={i} />
+          <span class="label serial">{s.number}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <ul class="tags">
+            {s.tags.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="fine-print">{site.serviceNote}</p>
+  </div>
+</section>

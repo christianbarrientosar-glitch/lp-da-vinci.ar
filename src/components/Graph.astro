@@ -1,0 +1,115 @@
+---
+import { geometry, onCurve, type Point } from "../lib/network";
+const { mobile = false, branded = false } = Astro.props;
+const g = geometry(mobile),
+  { hub } = g,
+  scale = mobile ? 0.67 : 1;
+const rings = branded ? [127, 235] : [32, 61, 90, 127, 159, 198, 235];
+const point = (p: Point) => Math.round(p.x) + "," + Math.round(p.y);
+const dots = (stars: Point[]) =>
+  stars.map((p) => "M" + point(p) + "h.1").join("");
+const edges = g.edges
+  .map(([i, j]) => "M" + point(g.stars[i]) + "L" + point(g.stars[j]))
+  .join("");
+const lines = g.spokes
+  .map(
+    ({ control, end }) =>
+      "M" + point(hub) + "Q" + point(control) + " " + point(end),
+  )
+  .join("");
+const stops = g.spokes.flatMap(({ control, end }) =>
+  [0.34, 0.68].map((t) => onCurve(t, hub, control, end)),
+);
+const divisions = branded ? 24 : 72;
+const ticks = Array.from({ length: divisions }, (_, i) => {
+  const a = (i * 2 * Math.PI) / divisions,
+    r = 235 - (i % 10 === 0 ? 10 : i % 5 === 0 ? 6 : 2.5);
+  return (
+    "M" +
+    point({ x: 235 * Math.sin(a), y: -235 * Math.cos(a) }) +
+    "L" +
+    point({ x: r * Math.sin(a), y: -r * Math.cos(a) })
+  );
+}).join("");
+---
+
+<svg
+  class={"poster " + (mobile ? "mobile-graph" : "desktop-graph")}
+  viewBox={"0 0 " + g.width + " " + g.height}
+  aria-hidden="true"
+  fill="none"
+>
+  <g class="map-stars">
+    {!branded && <path d={edges} stroke="var(--strong)" stroke-width=".7" />}
+    <path
+      d={dots(g.stars)}
+      stroke="var(--muted)"
+      opacity=".45"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+  </g>
+  <g
+    transform={"translate(" + hub.x + " " + hub.y + ") scale(" + scale + ")"}
+    class="instrument"
+  >
+    {rings.map((r, i) => (
+      <circle r={r} stroke-dasharray={i % 3 === 1 ? "2 6" : undefined} />
+    ))}
+    <path d={ticks} />
+    {!branded && <path d="M-270 0H272M0 -265V264" stroke-dasharray="3 7" />}
+    {!branded && <ellipse rx="243" ry="86" transform="rotate(-38)" />}
+    {!branded && <ellipse rx="232" ry="110" transform="rotate(32)" />}
+  </g>
+  {branded && (
+    <g
+      transform={"translate(" + hub.x + " " + hub.y + ") scale(" + scale + ")"}
+      class="drafting"
+    >
+      <rect
+        x="-164"
+        y="-164"
+        width="328"
+        height="328"
+        stroke-dasharray="240 5 12 5"
+      />
+      <path d="M-164 164 0-164 164 164Z" class="construction" />
+      <g class="compass-arm">
+        <path d="M-5 0 0-217 5 0M0-217v-16M-6-208H6" />
+        <circle cx="0" cy="-217" r="4.5" />
+        <path d="M-27-217a219 219 0 0 1 70 3" />
+      </g>
+    </g>
+  )}
+  <g class="spokes">
+    <path d={lines} />
+    {!branded && (
+      <path d={dots(stops)} stroke-width="4" stroke-linecap="round" />
+    )}
+    {g.spokes.map(({ end }, i) => (
+      <circle
+        cx={Math.round(end.x)}
+        cy={Math.round(end.y)}
+        r={i % 3 === 0 ? 4 : 2.5}
+      />
+    ))}
+  </g>
+  <circle class="hub-halo" cx={hub.x} cy={hub.y} r={25 * scale} />
+  <circle class="hub-ring" cx={hub.x} cy={hub.y} r={13 * scale} />
+  {branded ? (
+    <g
+      transform={"translate(" + hub.x + " " + hub.y + ") scale(" + scale + ")"}
+    >
+      <circle class="brand-seal" r="22" />
+      <image
+        href="/marca/monograma.png"
+        x="-10.8"
+        y="-12.5"
+        width="21.6"
+        height="25"
+      />
+    </g>
+  ) : (
+    <circle class="hub" cx={hub.x} cy={hub.y} r="5" />
+  )}
+</svg>

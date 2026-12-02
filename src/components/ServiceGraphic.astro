@@ -1,0 +1,176 @@
+---
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+const descriptions = [
+  "Una señal de monitoreo alcanza un umbral de alerta",
+  "Dos posibles rutas conectan el diagnóstico con una decisión",
+  "Tres zonas de una pauta se reconocen en una trama territorial",
+  "Las respuestas individuales se agrupan en tres barras",
+  "Un módulo de código integra una fuente y un tablero",
+];
+const routes = [
+  "M53 66H89Q99 66 106 57L128 36Q134 30 145 30H179",
+  "M53 66H92Q103 66 111 73L132 91Q139 97 151 97H179",
+  "M193 30H210Q218 30 225 39L247 65H274",
+];
+const areas = [
+  "M38 22L91 15 115 36 103 63 66 64 42 49Z",
+  "M115 36L146 21 178 29 189 50 165 67 126 60 103 63Z",
+  "M189 50L214 28 258 32 270 59 241 78 206 72 165 67Z",
+  "M42 49L66 64 103 63 115 87 91 104 57 100 32 78Z",
+  "M103 63L126 60 165 67 170 93 146 111 115 100 115 87Z",
+  "M165 67L206 72 241 78 252 97 210 108 170 93Z",
+];
+---
+
+<figure class="micro" aria-label={"Ilustración: " + descriptions[index]}>
+  <svg viewBox="0 0 310 128" fill="none" aria-hidden="true">
+    {index === 0 && (
+      <>
+        <g class="viz-grid">
+          {[28, 60, 92].map((y) => (
+            <path d={"M10 " + y + "H296"} />
+          ))}
+          {[24, 80, 136, 192, 248].map((x) => (
+            <path d={"M" + x + " 10V112"} />
+          ))}
+        </g>
+        <path
+          class="signal-fill"
+          d="M12 97L36 92 55 96 72 85 91 91 117 73 134 81 153 66 166 71 190 32 208 51 226 44 241 54 260 37 280 42 296 27V112H12Z"
+        />
+        <path class="signal-threshold" d="M12 48H296" />
+        <path
+          class="trace viz-ink"
+          d="M12 97L36 92 55 96 72 85 91 91 117 73 134 81 153 66 166 71 190 32 208 51 226 44 241 54 260 37 280 42 296 27"
+        />
+        <g class="viz-alert">
+          <circle cx="190" cy="32" r="9" />
+          <circle cx="190" cy="32" r="3.5" />
+        </g>
+      </>
+    )}
+    {index === 1 && (
+      <>
+        <g class="viz-grid">
+          {[30, 66, 97].map((y) => (
+            <path d={"M10 " + y + "H296"} />
+          ))}
+        </g>
+        {routes.map((d, i) => (
+          <path
+            class={"strategy-route " + (i === 1 ? "quiet" : "viz-ink")}
+            d={d}
+          />
+        ))}
+        <g class="decision-node">
+          <circle cx="39" cy="66" r="14" />
+          <path d="M33 66h12m-6-6v12" />
+        </g>
+        <g class="decision-node">
+          <path d="m186 18 12 12-12 12-12-12z" />
+        </g>
+        <g class="decision-node quiet">
+          <path d="m186 85 12 12-12 12-12-12z" />
+        </g>
+        <g class="decision-node chosen">
+          <circle cx="280" cy="65" r="15" />
+          <path d="m273 65 5 5 9-11" />
+        </g>
+      </>
+    )}
+    {index === 2 && (
+      <>
+        {areas.map((d, i) => (
+          <path
+            class={"zone-shape" + (i === 1 || i === 4 ? " selected" : "")}
+            d={d}
+          />
+        ))}
+        <path class="coverage-route" d="M71 83Q108 78 147 45T233 54" />
+        <g class="coverage-pins">
+          {[
+            [71, 83],
+            [147, 45],
+            [233, 54],
+          ].map(([x, y]) => (
+            <g class="map-pin">
+              <circle cx={x} cy={y} r="9" />
+              <circle cx={x} cy={y} r="3" />
+            </g>
+          ))}
+        </g>
+      </>
+    )}
+    {index === 3 && (
+      <>
+        <g class="survey-dots">
+          {Array.from({ length: 30 }, (_, i) => (
+            <circle
+              cx={21 + (i % 6) * 12}
+              cy={39 + Math.floor(i / 6) * 12}
+              r="3.5"
+              class={"response shade-" + (i % 3)}
+            />
+          ))}
+        </g>
+        <path class="sample-arrow" d="M96 64H125m-6-6 6 6-6 6" />
+        {[135, 96, 61].map((width, i) => (
+          <g>
+            <rect
+              class="bar-track"
+              x="147"
+              y={30 + i * 25}
+              width="140"
+              height="13"
+              rx="5"
+            />
+            <rect
+              class={"survey-bar shade-" + i}
+              x="147"
+              y={30 + i * 25}
+              width={width}
+              height="13"
+              rx="5"
+            />
+          </g>
+        ))}
+      </>
+    )}
+    {index === 4 && (
+      <>
+        <g class="module-wire">
+          <path d="M61 64h37q8 0 8-8V44q0-8 8-8h24" />
+          <path d="M172 36h22q8 0 8 8v27q0 8 8 8h23" />
+        </g>
+        <g class="software-module">
+          <rect x="14" y="46" width="49" height="38" rx="7" />
+          <path d="M22 57h15m-15 7h28m-28 7h19" />
+        </g>
+        <g class="software-module code-module">
+          <rect x="133" y="17" width="42" height="38" rx="8" />
+          <path d="m146 30-7 6 7 6m15-12 7 6-7 6m-6-16-4 20" />
+        </g>
+        <g class="software-module">
+          <rect x="231" y="50" width="67" height="52" rx="7" />
+          <path d="M231 61h67m-56 30v-9m10 9V75m10 16V71m10 20V79m10 12V68" />
+        </g>
+      </>
+    )}
+  </svg>
+  <button
+    type="button"
+    class="viz-control"
+    data-description={descriptions[index]}
+    aria-pressed="false"
+    aria-label={"Pausar animación de servicio. " + descriptions[index]}
+    hidden
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="pause-glyph" d="M8 5v14m8-14v14" />
+      <path class="play-glyph" d="m8 5 11 7-11 7z" />
+    </svg>
+  </button>
+</figure>

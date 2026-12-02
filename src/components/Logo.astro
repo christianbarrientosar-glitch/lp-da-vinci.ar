@@ -1,0 +1,14 @@
+---
+const { suffix = true, home = "#inicio" } = Astro.props;
+---
+
+<a class="wordmark" href={home} aria-label="Da Vinci, inicio">
+  <img
+    class="brand-logo"
+    src="/marca/da-vinci.png"
+    width="1297"
+    height="250"
+    alt="Da Vinci"
+  />
+  {suffix && <small>Consultora</small>}
+</a>

@@ -1,0 +1,49 @@
+---
+import { site } from "../content/site";
+import Graph from "./Graph.astro";
+import Cta from "./Cta.astro";
+const s = site.sections[0];
+---
+
+<section id="inicio" aria-labelledby="inicio-title" class="hero">
+  <div class="hero-sheet">
+    <div class="hero-art" aria-hidden="true">
+      <Graph branded />
+      <Graph mobile branded />
+      <canvas></canvas>
+      <i class="register tl"></i>
+      <i class="register br"></i>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="inline-roman">I</span>
+        <i class="eyeline"></i>
+        {s.eyebrow}
+      </div>
+      <h1 id="inicio-title" tabindex="-1">
+        {s.title}
+      </h1>
+      <p class="lead">{s.description}</p>
+      <div class="pillars">
+        {site.hero.columns.map(([title, body]) => (
+          <div>
+            <strong class="pillar-title">{title}</strong>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="hero-actions">
+        <Cta location="hero" />
+        <a class="text-link" href="#galileo">
+          {site.hero.more} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-folio">
+      <span class="scroll-hint" aria-hidden="true">
+        <i></i> Bajá
+      </span>
+      <span>{site.hero.signature}</span>
+    </div>
+  </div>
+</section>

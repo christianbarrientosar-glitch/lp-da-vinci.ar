@@ -1,0 +1,28 @@
+---
+import Cta from "./Cta.astro";
+const {
+  summary,
+  cta,
+  location,
+  tone = "",
+} = Astro.props as {
+  summary: string[];
+  cta?: string;
+  location?: string;
+  tone?: string;
+};
+---
+
+<div class={"closing " + tone}>
+  <div>
+    <strong class="tag">{summary[0]}</strong>
+    <p>{summary[1]}</p>
+  </div>
+  {cta && (
+    <Cta
+      text={cta}
+      location={location}
+      style={location === "metodo" ? "secondary" : "text-link"}
+    />
+  )}
+</div>

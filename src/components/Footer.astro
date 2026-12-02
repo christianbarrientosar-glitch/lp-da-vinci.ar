@@ -1,0 +1,38 @@
+---
+import { site } from "../content/site";
+import Logo from "./Logo.astro";
+---
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <Logo suffix={false} />
+        <p>{site.footer.signature}</p>
+      </div>
+      <nav id="secciones-pie" aria-label="Pie de página">
+        {site.nav.map(([id, label]) => (
+          <a href={"#" + id}>{label}</a>
+        ))}
+        <a href="#formulario" data-cta="footer">
+          {site.cta}
+        </a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>
+        {site.footer.legal.replace(
+          "{año actual}",
+          String(new Date().getFullYear()),
+        )}
+      </span>
+      <a href="/privacidad/">Política de privacidad</a>
+      <a class="up" href="#inicio" aria-label="Volver arriba">
+        ↑
+      </a>
+    </div>
+    <div class="ghost-word" aria-hidden="true">
+      Da Vinci
+    </div>
+  </div>
+</footer>

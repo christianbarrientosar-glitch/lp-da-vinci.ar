@@ -1,0 +1,79 @@
+---
+import { site } from "../content/site";
+import Heading from "./Heading.astro";
+import paths from "../assets/provincias.json";
+const regions = site.territory.regions;
+const names = new Map(regions.map(({ code, name }) => [code, name]));
+---
+
+<section id="territorio" class="section" aria-labelledby="territorio-title">
+  <div class="wrap territory">
+    <Heading index={6} />
+    <div class="territory-list">
+      <ul>
+        {regions.map(({ code, name }) => (
+          <li>
+            <button type="button" data-area={code}>
+              <i></i>
+              {name}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="map-key label">
+        <span>● Jurisdicciones con clientes</span>
+        <span>○ Resto del país</span>
+      </div>
+    </div>
+    <figure class="plate dotted map" aria-labelledby="territorio-title">
+      <svg viewBox="0 0 460 635" aria-label="Mapa de la Argentina" role="group">
+        <desc>
+          Fuente: Instituto Geográfico Nacional, vía Georef. Libre uso con
+          atribución. Las Islas Malvinas se muestran en su ubicación geográfica.
+          El recuadro amplía la Ciudad Autónoma de Buenos Aires.
+        </desc>
+        <g class="inset-frames">
+          <path d="M244 245L331 225" />
+          <circle cx="373" cy="228" r="43" />
+        </g>
+        {Object.entries(paths)
+          .filter(([id]) => /^\d{2}$/.test(id))
+          .map(([id, d]) => (
+            <path
+              d={d}
+              data-region={names.has(id) ? id : undefined}
+              class={names.has(id) ? "region active" : "region"}
+              tabindex={names.has(id) ? "0" : undefined}
+              role={names.has(id) ? "img" : undefined}
+              aria-label={names.get(id)}
+              aria-hidden={!names.has(id) || undefined}
+            />
+          ))}
+        <path
+          class="malvinas-outline"
+          d={paths.malvinas}
+          role="img"
+          aria-label="Islas Malvinas"
+        />
+        <path
+          d={paths.cabaInset}
+          class="region active"
+          data-region-copy="02"
+          aria-hidden="true"
+        />
+        <g class="inset-label">
+          <text x="266" y="551" class="malvinas-label">
+            Islas Malvinas
+          </text>
+          <text x="373" y="289">
+            CABA
+          </text>
+        </g>
+      </svg>
+      <output class="map-tooltip glass" hidden></output>
+      <figcaption class="label">
+        Fuente: Instituto Geográfico Nacional
+      </figcaption>
+    </figure>
+  </div>
+</section>

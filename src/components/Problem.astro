@@ -1,0 +1,111 @@
+---
+import { site } from "../content/site";
+import Heading from "./Heading.astro";
+import Closing from "./Closing.astro";
+const p = site.problem;
+const nodes = [
+  [100, 140],
+  [300, 126],
+  [500, 99],
+  [700, 65],
+  [900, 26],
+];
+const curve =
+  "M100 140C205 140 236 131 300 126S438 110 500 99S637 76 700 65S845 43 900 26";
+---
+
+<section id="problema" class="section" aria-labelledby="problema-title">
+  <div class="wrap">
+    <div>
+      <Heading index={1} />
+      <figure class="plate crisis">
+        <figcaption class="crisis-caption">
+          <strong>Cómo se amplifica el reclamo</strong>
+          <span class="label">Ejemplo ilustrativo</span>
+        </figcaption>
+        <div class="crisis-plot">
+          <svg
+            viewBox="0 0 1000 174"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+          >
+            <g class="chart-grid">
+              {[32, 75, 118, 161].map((y) => (
+                <path d={"M0 " + y + "h1000"} />
+              ))}
+            </g>
+            {nodes.map(([x, y]) => (
+              <path class="time-guide" d={"M" + x + " " + y + "V166"} />
+            ))}
+          </svg>
+          <div class="crisis-ink" aria-hidden="true">
+            <svg
+              viewBox="0 0 1000 174"
+              aria-hidden="true"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="crisis-ink">
+                  <stop stop-color="var(--accent)" />
+                  <stop offset=".49" stop-color="var(--accent)" />
+                  <stop offset=".92" stop-color="var(--alert)" />
+                </linearGradient>
+                <linearGradient id="crisis-wash" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="var(--alert)" stop-opacity=".17" />
+                  <stop
+                    offset="1"
+                    stop-color="var(--accent)"
+                    stop-opacity=".025"
+                  />
+                </linearGradient>
+              </defs>
+              <path d={curve + "V162H100Z"} fill="url(#crisis-wash)" />
+              <path
+                class="crisis-line"
+                d={curve}
+                stroke="url(#crisis-ink)"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+                fill="none"
+                stroke-width="3.25"
+              />
+            </svg>
+            {nodes.map(([x, y], i) => (
+              <span
+                class={"signal-point hit" + (i === 4 ? " last" : "")}
+                style={"left:" + x / 10 + "%;top:" + (y / 174) * 100 + "%"}
+              >
+                {i === 4 && <i class="pulse" />}
+              </span>
+            ))}
+          </div>
+        </div>
+        <ol class="milestones">
+          {p.timeline.map(([time, label, text]) => (
+            <li>
+              <span class="milestone-time">{time}</span>
+              <strong>{label}</strong>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </figure>
+      <p class="label alt-label">Dónde se pierde la señal</p>
+      <div class="alternative-grid">
+        {p.alternatives.map(([t, body]) => (
+          <article class="alternative glass">
+            <h3>
+              <span>
+                {t}
+                <i aria-hidden="true"></i>
+              </span>
+              <b aria-hidden="true">×</b>
+            </h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <Closing summary={p.summary} cta={p.cta} location="problema" tone="alert" />
+  </div>
+</section>

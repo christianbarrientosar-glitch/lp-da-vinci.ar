@@ -1,0 +1,34 @@
+---
+import { site } from "../content/site";
+const {
+  text = site.cta,
+  location,
+  style = "primary",
+  compact = false,
+} = Astro.props;
+---
+
+<a
+  href="#formulario"
+  class={"cta " + style}
+  data-cta={location}
+  aria-label={text}
+>
+  <span class={compact ? "wide-label" : undefined}>{text}</span>
+  {compact && (
+    <span class="compact-label" aria-hidden="true">
+      Agendá
+    </span>
+  )}
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14m-6-6 6 6-6 6" />
+  </svg>
+</a>

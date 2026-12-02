@@ -1,0 +1,62 @@
+---
+import { site } from "../content/site";
+import Heading from "./Heading.astro";
+import Closing from "./Closing.astro";
+const t = site.team;
+---
+
+<section id="equipo" class="section" aria-labelledby="equipo-title">
+  <div class="wrap">
+    <Heading index={5} />
+    <div class="team-layout">
+      <figure class="org plate dotted">
+        <figcaption class="sr">
+          Dirección coordina tres áreas y seis roles especializados.
+        </figcaption>
+        <div class="direction glass">
+          <h3>{t.direction[0]}</h3>
+          <em>{t.direction[1]}</em>
+          <p>{t.direction[2]}</p>
+        </div>
+        <svg
+          class="org-lines"
+          viewBox="0 0 600 34"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M300 0V12H100V34M300 12V34M300 12H500V34" />
+          <circle class="signal" r="3" />
+        </svg>
+        <ul class="leaders">
+          {t.leaders.map(([h, b]) => (
+            <li>
+              <h3>{h}</h3>
+              <p>{b}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 class="roles-title" id="roles-title">
+          Qué hace cada especialidad
+        </h3>
+        <ul class="roles" aria-labelledby="roles-title">
+          {t.roles.map(([name, task]) => (
+            <li>
+              <h4>{name}</h4>
+              <p>{task}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="unit">
+          <h3>
+            <span class="unit-light" aria-hidden="true">
+              ◉
+            </span>{" "}
+            {t.unit[0]}
+          </h3>
+          <p>{t.unit[1]}</p>
+        </div>
+      </figure>
+    </div>
+    <Closing summary={t.summary} />
+  </div>
+</section>

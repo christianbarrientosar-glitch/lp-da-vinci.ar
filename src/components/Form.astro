@@ -1,0 +1,215 @@
+---
+import { site } from "../content/site";
+const f = site.form,
+  s = site.sections[8];
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || "";
+const demo = import.meta.env.DEV && !endpoint;
+const label = (name: string) => "error-" + name;
+---
+
+<section
+  id="formulario"
+  class="section dark"
+  aria-labelledby="formulario-title"
+>
+  <div class="wrap form-grid">
+    <div class="section-heading">
+      <div class="eyebrow">
+        <span class="inline-roman">IX</span>
+        {s.eyebrow}
+      </div>
+      <h2 id="formulario-title" tabindex="-1">
+        {s.title}
+      </h2>
+      <p class="lead">{s.description}</p>
+    </div>
+    <div class="form-panel">
+      <form
+        action={endpoint || undefined}
+        method="post"
+        data-contact
+        data-endpoint={endpoint}
+        data-demo={String(demo)}
+        data-thanks={
+          demo
+            ? "La prueba terminó. El envío por correo todavía está pendiente de conexión."
+            : f.message
+        }
+      >
+        {!endpoint && (
+          <noscript>
+            <p class="form-notice">{f.error}</p>
+          </noscript>
+        )}
+        <div class="fields">
+          <label>
+            Nombre y apellido
+            <input
+              id="nombre"
+              name="nombre"
+              required
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              aria-describedby={label("nombre")}
+            />
+            <small class="field-error" id={label("nombre")}></small>
+          </label>
+          <label>
+            Cargo o candidatura
+            <input
+              name="cargo"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="organization-title"
+              aria-describedby="help-cargo error-cargo"
+            />
+            <small id="help-cargo">
+              Podés escribirlo en términos generales.
+            </small>
+            <small class="field-error" id="error-cargo"></small>
+          </label>
+          <label>
+            Provincia
+            <select
+              name="provincia"
+              required
+              autocomplete="address-level1"
+              aria-describedby="error-provincia"
+            >
+              <option value="">Elegí una provincia</option>
+              {f.provinces.map((p) => (
+                <option>{p}</option>
+              ))}
+            </select>
+            <small class="field-error" id="error-provincia"></small>
+          </label>
+          <label>
+            Localidad (opcional)
+            <input
+              name="localidad"
+              maxlength="80"
+              autocomplete="address-level2"
+              aria-describedby="error-localidad"
+            />
+            <small class="field-error" id="error-localidad"></small>
+          </label>
+          <fieldset class="full">
+            <legend>¿Qué te interesa? (opcional)</legend>
+            <div class="choice-list">
+              {f.interests.map((x) => (
+                <label class="choice">
+                  <input type="checkbox" name="servicios" value={x} />
+                  <span>{x}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label class="full">
+            ¿Qué necesitás?
+            <textarea
+              name="necesidad"
+              rows="5"
+              required
+              minlength="20"
+              maxlength="1500"
+              placeholder="Contanos el momento en que estás y qué te gustaría resolver."
+              aria-describedby="error-necesidad count"
+            ></textarea>
+            <small id="count" class="label">
+              0 / 1500
+            </small>
+            <small class="field-error" id="error-necesidad"></small>
+          </label>
+          <label>
+            Email
+            <input
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Tu correo electrónico"
+              aria-describedby="error-email"
+            />
+            <small class="field-error" id="error-email"></small>
+          </label>
+          <label>
+            Teléfono (opcional)
+            <input
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              maxlength="20"
+              placeholder="Código de área y número"
+              aria-describedby="error-telefono"
+            />
+            <small class="field-error" id="error-telefono"></small>
+          </label>
+          <label class="consent full">
+            <input
+              name="conformidad"
+              type="checkbox"
+              required
+              value="si"
+              aria-describedby="error-conformidad"
+            />
+            <span>
+              Acepto que Da Vinci use estos datos solo para responder mi
+              consulta, según la{" "}
+              <a href="/privacidad/" target="_blank" rel="noopener">
+                Política de privacidad
+              </a>
+              .
+            </span>
+          </label>
+          <small class="field-error full" id="error-conformidad"></small>
+        </div>
+        <div hidden aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <p class="form-notice" data-general hidden role="alert">
+          {f.validation}
+        </p>
+        <p class="form-notice" data-failed hidden role="alert">
+          {f.error}
+        </p>
+        <button class="cta primary send" type="submit" disabled={!endpoint}>
+          <span>Enviar</span>
+          <svg
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="m3 3 18 9-18 9 4-9-4-9ZM7 12h13" />
+          </svg>
+        </button>
+        {!endpoint && (
+          <noscript>
+            <style>
+              .send {
+                display: none !important;
+              }
+            </style>
+          </noscript>
+        )}
+      </form>
+      <div class="success" hidden aria-live="polite">
+        <span class="success-icon" aria-hidden="true">
+          ✓
+        </span>
+        <h3 tabindex="-1">{demo ? "Prueba local completada." : f.success}</h3>
+        <p></p>
+        <button type="button" class="text-link">
+          Enviar otro mensaje
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
